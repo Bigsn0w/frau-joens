@@ -92,7 +92,7 @@ a{color:inherit}
 /* Speisekarte */
 .karte{background:var(--holz);padding:clamp(3rem,8vw,7rem) clamp(.75rem,5vw,5rem)}
 .brett{max-width:78rem;margin:auto;position:relative}
-.klemme{position:absolute;width:clamp(8rem,14vw,12rem);left:50%;top:0;transform:translate(-50%,-38%)}
+.klemme{position:absolute;width:clamp(9rem,15vw,13rem);height:auto;left:50%;top:0;transform:translate(-50%,-46%)}
 .blatt{background:var(--papier);padding:clamp(5.5rem,9vw,8rem) clamp(1.25rem,5vw,4.5rem) clamp(2.5rem,5vw,4.5rem);box-shadow:0 1.2rem 2.5rem -1rem #2b1206b0}
 .blatt-text{margin-top:1rem;max-width:44ch}
 .spalten{display:grid;grid-template-columns:1.1fr 1.25fr 1fr;gap:clamp(2rem,4.5vw,4.5rem);margin-top:clamp(2rem,4vw,3.5rem)}
