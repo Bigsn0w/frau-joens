@@ -52,6 +52,8 @@
   }
   status();
   setInterval(status, 30000);
+  addEventListener('pageshow', status);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) status(); });
 
   /* ---------- Schild und Stempel: einmal, sobald sichtbar ---------- */
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,20 +67,22 @@
 
   /* ---------- Else läuft ---------- */
   const lauf = document.querySelector('.lauf'), spur = lauf.querySelector('.spur');
-  const hund = lauf.querySelector('.laeuferin'), wippe = lauf.querySelector('.wippe'), bilder = [...wippe.children];
-  const FOLGE = [0, 1, 2, 1];
+  const hund = lauf.querySelector('.laeuferin'), wippe = lauf.querySelector('.wippe'), streifen = wippe.firstElementChild, buehne = lauf.querySelector('.buehne');
+  const BILDER = 6, HUB = [0, 1.6, 1, 0, 1.6, 1];   // Laufbilder und Auf und Ab in Prozent
   const passt = matchMedia('(min-height: 560px)');
-  let an = false, weg = 0, breite = 0, ist = null, blick = 1, umkehr = 0, schritt = 0, zuletzt = 0, laeuft = 0;
+  let an = false, fenster = 0, weg = 0, breite = 0, ist = null, blick = 1, umkehr = 0, schritt = 0, zuletzt = 0, laeuft = 0;
 
   function messen() {
-    an = passt.matches && !ruhig.matches;
+    // Die Adressleiste am Handy ändert nur die Höhe: dann nicht das Layout umschalten
+    if (!an || innerWidth !== fenster || ruhig.matches) an = passt.matches && !ruhig.matches;
+    fenster = innerWidth;
     wurzel.classList.toggle('rollt', an);
     if (!an) { spur.style.transform = hund.style.transform = wippe.style.transform = ''; return; }
     weg = Math.max(0, spur.scrollWidth - innerWidth);
     breite = hund.offsetWidth;
     anstossen();
   }
-  const ziel = () => Math.min(1, Math.max(0, -lauf.getBoundingClientRect().top / (lauf.offsetHeight - innerHeight)));
+  const ziel = () => Math.min(1, Math.max(0, -lauf.getBoundingClientRect().top / (lauf.offsetHeight - buehne.offsetHeight)));
   function anstossen() { if (an && !laeuft) laeuft = requestAnimationFrame(bild); }
   function bild(t) {
     laeuft = 0;
@@ -96,11 +100,11 @@
     spur.style.transform = `translate3d(${-weg * ist}px,0,0)`;
     const start = innerWidth * .04, ende = innerWidth - breite - innerWidth * .04;
     hund.style.transform = `translate3d(${start + (ende - start) * ist}px,0,0) scaleX(${blick})`;
-    const n = fertig ? 0 : Math.floor(schritt / (breite * .24)) % 4;
-    if (n !== bild.n && (t - zuletzt > 105 || fertig)) {
-      bild.n = n; zuletzt = t;
-      bilder.forEach((b, i) => { b.style.visibility = i === FOLGE[n] ? 'visible' : 'hidden'; });
-      wippe.style.transform = n % 2 ? 'translateY(-2.5%)' : '';
+    // immer nur ein Laufbild weiter, auch bei schnellem Scrollen
+    if (schritt > breite * .13 && !fertig && t - zuletzt > 75) {
+      const n = bild.n = ((bild.n || 0) + 1) % BILDER; zuletzt = t; schritt = 0;
+      streifen.style.transform = `translate3d(${-n * 100 / BILDER}%,0,0)`;
+      wippe.style.transform = `translateY(${-HUB[n]}%)`;
     }
     if (!fertig) anstossen();
   }

@@ -74,11 +74,11 @@ a{color:inherit}
 .spur p{max-width:36ch;min-height:3.1em;text-wrap:pretty}
 .spur b{display:block;margin-top:.35rem;font-weight:600}
 .boden{position:relative;height:9rem;border-bottom:clamp(1.5rem,6vh,3.5rem) solid var(--dielen);box-sizing:content-box}
-.laeuferin{position:absolute;bottom:-.7rem;left:6vw;height:9rem;aspect-ratio:2216/1341;will-change:transform}
+.laeuferin{position:absolute;bottom:-.7rem;left:6vw;height:9rem;aspect-ratio:916/552;will-change:transform}
 .wippe,.laeuferin img{height:100%}
-.wippe{position:relative;transition:transform .25s var(--raus)}
-.laeuferin img{position:absolute;inset:0;max-width:none;width:100%;object-fit:contain;object-position:bottom}
-.laeuferin img+img{visibility:hidden}
+.wippe{position:relative;overflow:hidden;transition:transform .12s linear;will-change:transform}
+/* ein Streifen mit sechs Laufbildern, wird nur verschoben: nichts muss nachladen, nichts flackert */
+.laeuferin img{position:absolute;left:0;top:0;max-width:none;width:600%;will-change:transform}
 
 .rollt .lauf{height:480vh}
 .rollt .buehne{position:sticky;top:0;height:100vh;height:var(--h);display:flex;flex-direction:column;overflow:hidden}
