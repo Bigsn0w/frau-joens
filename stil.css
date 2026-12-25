@@ -53,6 +53,7 @@ a{color:inherit}
 .knopf{display:inline-block;padding:.95rem 1.4rem;border-radius:.6rem;border:2px solid var(--tinte);background:var(--tinte);color:#fff;font-weight:600;line-height:1.2;text-decoration:none;transition:transform .16s var(--raus),background-color .16s}
 .knopf.still{background:transparent;color:var(--tinte)}
 @media(hover:hover){.knopf:hover{background:#3a4035}.knopf.still:hover{background:var(--wand-hell)}}
+.knopf.hell{background:#fff;border-color:#fff;color:var(--tinte)}
 .knopf:active{transform:scale(.97)}
 
 /* Anfang */
@@ -154,6 +155,15 @@ small{display:block;line-height:1.35}
 .stempelt .reihe.da img{opacity:1;scale:1;transition:opacity .12s linear,scale .3s var(--raus);transition-delay:calc(var(--n)*220ms)}
 
 /* Anfahrt */
+.sterne{background:var(--holz);color:#fff;padding:clamp(3.5rem,8vw,7rem) var(--rand);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center}
+.sterne .knopf{margin-top:1.6rem}
+.sterne-else{width:100%;max-width:40rem;height:auto}
+.sterne h2{font-size:clamp(2rem,4.2vw,3.6rem)}
+.sterne .gross{margin-top:.8rem}
+.sterne-hinweis{margin-top:.8rem;font-size:.92rem;max-width:52ch}
+@media(hover:hover){.knopf.hell:hover{background:var(--wand)}}
+@media(max-width:720px){.sterne{grid-template-columns:1fr}}
+
 .anfahrt{padding:clamp(4rem,11vw,9rem) var(--rand);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:end}
 .anfahrt h2{font-size:clamp(2.3rem,7vw,6rem)}
 .anfahrt-text{display:grid;gap:1.6rem}
@@ -201,3 +211,5 @@ details p{max-width:36ch;padding:.5rem 0}
   .rollt .boden{height:15vh}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.zeiten{overflow-x:clip}
