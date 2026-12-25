@@ -160,6 +160,7 @@ small{display:block;line-height:1.35}
 .sterne-else{width:100%;max-width:40rem;height:auto}
 .sterne h2{font-size:clamp(2rem,4.2vw,3.6rem)}
 .sterne .gross{margin-top:.8rem}
+.sterne-hinweis a{color:inherit;display:inline-block;padding:.3rem 0;text-underline-offset:.25em}
 .sterne-hinweis{margin-top:.8rem;font-size:.92rem;max-width:52ch}
 @media(hover:hover){.knopf.hell:hover{background:var(--wand)}}
 @media(max-width:720px){.sterne{grid-template-columns:1fr}}
@@ -168,7 +169,7 @@ small{display:block;line-height:1.35}
 .anfahrt h2{font-size:clamp(2.3rem,7vw,6rem)}
 .anfahrt-text{display:grid;gap:1.6rem}
 
-footer{background:var(--dielen);color:var(--fuss-text);padding:0 var(--rand) 2rem;display:grid;grid-template-columns:1fr auto auto;gap:.5rem 2rem;align-items:start}
+footer{background:var(--dielen);color:var(--fuss-text);padding:0 var(--rand) 2rem;display:grid;grid-template-columns:1fr auto auto auto;gap:.5rem 2rem;align-items:start}
 footer>img{grid-column:1/-1;width:clamp(15rem,30vw,25rem);margin-top:0;margin-left:auto;margin-bottom:1rem;transform:translateY(-42%);margin-bottom:-4rem}
 footer p{font-size:1rem}
 summary{cursor:pointer;padding:.2rem 0;text-decoration:underline;text-underline-offset:.25em}
@@ -199,6 +200,7 @@ details p{max-width:36ch;padding:.5rem 0}
   .zeiten-else img{width:min(100%,18rem);margin:auto}
   .anfahrt{grid-template-columns:1fr}
   footer{grid-template-columns:1fr}
+  footer>img{margin-bottom:-2rem}
 }
 @media(max-width:380px){.marke img{width:2.7rem}.kopf nav{gap:.62rem;font-size:.86rem}}
 @media(max-width:820px) and (max-height:740px){

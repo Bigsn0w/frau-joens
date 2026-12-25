@@ -65,6 +65,10 @@
   [...reihe.children].forEach((i, n) => i.style.setProperty('--n', n));
   if (!ruhig.matches) { wurzel.classList.add('stempelt'); sieht(reihe, 'da', .6); sieht(document.querySelector('.schild'), 'schwingt', .5); }
 
+  // Hinweis zu den Bewertungen im Fuß gleich aufgeklappt zeigen
+  const hinweis = document.getElementById('bewertungen');
+  document.querySelector('a[href="#bewertungen"]').addEventListener('click', () => { hinweis.open = true; });
+
   /* ---------- Else läuft ---------- */
   const lauf = document.querySelector('.lauf'), spur = lauf.querySelector('.spur');
   const hund = lauf.querySelector('.laeuferin'), wippe = lauf.querySelector('.wippe'), streifen = wippe.firstElementChild, buehne = lauf.querySelector('.buehne');
