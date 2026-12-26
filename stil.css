@@ -110,9 +110,12 @@ small{display:block;line-height:1.35}
 .spalten dd{white-space:nowrap;font-weight:500;line-height:1.35}
 
 /* Mittagstisch */
-.mittag{padding:clamp(4rem,10vw,8.5rem) var(--rand);display:grid;gap:clamp(2rem,4vw,3.5rem)}
+.mittag{padding:clamp(4rem,8vw,7rem) var(--rand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(2rem,5vw,5rem);row-gap:1.4rem}
+.mittag h2{grid-area:2/1}.mittag .gross{grid-area:3/1}
+.mittag>img{grid-area:1/2/5/3;width:100%;max-width:46rem;justify-self:end}
+.woche{grid-area:5/1/6/3;margin-top:.6rem}
 .woche{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(.25rem,.8vw,.75rem)}
-.woche li{border-radius:.7rem;background:var(--wand-hell);color:#565b50;padding:clamp(.6rem,1.4vw,1.2rem);min-height:clamp(6.5rem,13vw,11rem);display:flex;flex-direction:column;justify-content:space-between;font-weight:500;font-size:clamp(1.05rem,2.2vw,1.9rem);letter-spacing:-.02em;line-height:1.1}
+.woche li{border-radius:.7rem;background:var(--wand-hell);color:#565b50;padding:clamp(.6rem,1.4vw,1.2rem);min-height:clamp(6rem,9vw,8rem);display:flex;flex-direction:column;justify-content:space-between;font-weight:500;font-size:clamp(1.05rem,2.2vw,1.9rem);letter-spacing:-.02em;line-height:1.1}
 .woche .ja{background:var(--fell);color:var(--tinte)}
 .woche em{font-style:normal;font-size:clamp(.8rem,1.3vw,1.1rem);letter-spacing:0;font-weight:600}
 .woche .heute{box-shadow:inset 0 0 0 3px var(--tinte)}
@@ -147,10 +150,15 @@ small{display:block;line-height:1.35}
 .zeiten-else img{width:100%;max-height:34rem;object-fit:contain;object-position:bottom}
 
 /* Stempelkarte */
-.stempel{background:var(--tafel);color:#f1eee4;padding:clamp(4rem,9vw,8rem) var(--rand);display:grid;gap:clamp(1.75rem,4vw,3rem)}
-.reihe{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.6rem,2.5vw,2.5rem);max-width:70rem}
-.reihe img{width:100%}
-.reihe img:nth-child(1){rotate:-4deg}.reihe img:nth-child(2){rotate:3deg}.reihe img:nth-child(3){rotate:-2deg}.reihe img:nth-child(4){rotate:5deg}.reihe img:nth-child(5){rotate:-3deg}
+.stempel{background:var(--tafel);color:#f1eee4;padding:clamp(4rem,8vw,7rem) var(--rand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(2rem,5vw,5rem);row-gap:1.4rem}
+.stempel h2{grid-area:2/1}.stempel .gross{grid-area:3/1}
+.sammeln{grid-area:1/2/5/3;display:grid;grid-template-columns:minmax(0,1fr) 25%;gap:5%;align-items:center}
+.stempelkarte{position:relative;rotate:-2deg}
+.stempelkarte>img,.holzstempel{width:100%;height:auto;display:block}
+.holzstempel{rotate:9deg}
+.reihe{position:absolute;inset:13% 11%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10% 8%;place-items:center}
+.reihe img{height:100%;width:100%;min-height:0;object-fit:contain}
+.reihe img:nth-child(1){rotate:-7deg}.reihe img:nth-child(2){rotate:5deg}.reihe img:nth-child(3){rotate:-3deg}.reihe img:nth-child(4){rotate:8deg}.reihe img:nth-child(5){rotate:-5deg}.reihe img:nth-child(6){rotate:2deg}
 .stempelt .reihe img{opacity:0;scale:1.35}
 .stempelt .reihe.da img{opacity:1;scale:1;transition:opacity .12s linear,scale .3s var(--raus);transition-delay:calc(var(--n)*220ms)}
 
@@ -189,7 +197,11 @@ details p{max-width:36ch;padding:.5rem 0}
   .rollt .boden{height:17vh}
   .knopf{padding:.9rem 1.15rem}
   .spalten{grid-template-columns:1fr;gap:2.4rem}
-  .woche{grid-template-columns:repeat(7,1fr)}
+  .mittag,.stempel{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:1.5rem}
+  .mittag>*,.stempel>*{grid-area:auto!important}
+  .mittag>img{order:1;justify-self:center;max-width:32rem}.woche{order:2;margin:0}.mittag .gross{order:3}
+  .stempel .sammeln{max-width:36rem}
+  .stempel .gross{order:3}
   .woche li{padding:.55rem .3rem;align-items:center;min-height:5.6rem;text-align:center}
   .woche em{font-size:.8rem;line-height:1.15}
   .wer{grid-template-columns:1fr;padding:0;gap:0}
