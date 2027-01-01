@@ -15,7 +15,7 @@
 
   /* ---------- Öffnungszeiten: hier ändern ---------- */
   const ZEITEN = { 0: [10, 16], 1: [10, 17], 2: null, 3: null, 4: [10, 17], 5: [10, 17], 6: [10, 17] }; // 0 = Sonntag
-  const AUSNAHMEN = { '2027-01-01': [11, 17] };                                                        // Tag: [auf, zu] oder null
+  const AUSNAHMEN = {}; // Feiertage und Urlaub, z. B. { '2027-03-26': [11, 17], '2027-03-27': null } (null = geschlossen)
   const TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
   // Immer Ortszeit St. Peter-Ording. Zum Testen: ?zeit=2026-12-29T12:00

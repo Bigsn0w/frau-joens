@@ -191,6 +191,7 @@ details p{max-width:36ch;padding:.5rem 0}
   .anfang-text{padding:1.4rem 0 .5rem;gap:1.15rem}
   .anfang-else{max-height:calc(var(--h)*.44);min-height:15rem}
   .spur li{flex-basis:76vw}
+  .rollt .lauf{height:300vh} /* am Handy kürzer: zwei statt knapp vier Bildschirme scrollen */
   .rollt .lauf-kopf{padding-top:5rem}
   .lauf-kopf h2{font-size:2.1rem}
   .rollt .spur img{height:auto;max-height:27vh}
